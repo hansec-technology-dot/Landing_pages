@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Landing Pages</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* HanSec Colors - Professional */
+            --hansec-primary: #0a192f;
+            --hansec-secondary: #112240;
+            --hansec-accent: #64ffda;
+            --hansec-text: #e6f1ff;
+            
+            /* RoseTrappy Colors - Creative */
+            --rosetrappy-primary: #2a0a29;
+            --rosetrappy-secondary: #3f153e;
+            --rosetrappy-accent: #ff6b9d;
+            --rosetrappy-text: #f8eef7;
+            
+            /* Neutral Colors */
+            --neutral-bg: #0f0f0f;
+            --neutral-light: #1a1a1a;
+            --neutral-lighter: #2a2a2a;
+            --neutral-text: #cccccc;
+            --neutral-white: #ffffff;
+            
+            /* Typography */
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+            --font-mono: 'Roboto Mono', monospace;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--neutral-bg);
+            color: var(--neutral-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--neutral-lighter);
+            padding: 1rem 0;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, var(--hansec-accent), var(--rosetrappy-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo span {
+            color: var(--neutral-white);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: var(--neutral-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        nav a:hover {
+            color: var(--neutral-white);
+        }
+        
+        nav a.active {
+            color: var(--neutral-white);
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--hansec-accent), var(--rosetrappy-accent));
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9)), 
+                        url('https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--hansec-accent), var(--rosetrappy-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+        
+        .project-showcase {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .project-card {
+            width: 300px;
+            height: 450px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .hansec-card {
+            background: linear-gradient(145deg, var(--hansec-primary), var(--hansec-secondary));
+        }
+        
+        .rosetrappy-card {
+            background: linear-gradient(145deg, var(--rosetrappy-primary), var(--rosetrappy-secondary));
+        }
+        
+        .project-card-content {
+            padding: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .project-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-family: var(--font-serif);
+        }
+        
+        .hansec-card h3 {
+            color: var(--hansec-accent);
+        }
+        
+        .rosetrappy-card h3 {
+            color: var(--rosetrappy-accent);
+        }
+        
+        .project-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .live-platform-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .live-platform-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 1.5rem;
+        }
+        
+        .btn-hansec {
+            background-color: var(--hansec-accent);
+            color: var(--hansec-primary);
+        }
+        
+        .btn-hansec:hover {
+            background-color: transparent;
+            color: var(--hansec-accent);
+            outline: 2px solid var(--hansec-accent);
+        }
+        
+        .btn-rosetrappy {
+            background-color: var(--rosetrappy-accent);
+            color: var(--rosetrappy-primary);
+        }
+        
+        .btn-rosetrappy:hover {
+            background-color: transparent;
+            color: var(--rosetrappy-accent);
+            outline: 2px solid var(--rosetrappy-accent);
+        }
+        
+        /* Section Common Styles */
+        section {
+            padding: 6rem 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 2.5rem;
+            font-family: var(--font-serif);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* HanSec Section */
+        .hansec-section {
+            background-color: var(--neutral-light);
+        }
+        
+        .hansec-title {
+            color: var(--hansec-accent);
+            border-left: 4px solid var(--hansec-accent);
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .hansec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .hansec-image {
+            background-color: var(--hansec-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+        }
+        
+        .hansec-image:hover {
+            transform: translateY(-5px);
+        }
+        
+        .image-placeholder {
+            height: 70%;
+            background-color: var(--hansec-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--hansec-accent);
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+        }
+        
+        .image-caption {
+            padding: 1rem;
+            height: 30%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .image-caption h4 {
+            color: var(--hansec-accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .tech-specs {
+            background-color: var(--hansec-primary);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .tech-specs h3 {
+            color: var(--hansec-accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .spec-item h4 {
+            color: var(--hansec-text);
+            margin-bottom: 0.5rem;
+            font-family: var(--font-mono);
+        }
+        
+        .platform-access {
+            text-align: center;
+            padding: 3rem;
+            background-color: var(--hansec-secondary);
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+        
+        .platform-access h3 {
+            color: var(--hansec-accent);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .platform-access p {
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* RoseTrappy Section */
+        .rosetrappy-section {
+            background-color: var(--neutral-light);
+        }
+        
+        .rosetrappy-title {
+            color: var(--rosetrappy-accent);
+            border-left: 4px solid var(--rosetrappy-accent);
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .rosetrappy-showcase {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .rosetrappy-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .rosetrappy-image {
+            background-color: var(--rosetrappy-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+        }
+        
+        .rosetrappy-image:hover {
+            transform: translateY(-5px);
+        }
+        
+        .rosetrappy-placeholder {
+            height: 70%;
+            background-color: var(--rosetrappy-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--rosetrappy-accent);
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+        }
+        
+        .rosetrappy-caption {
+            padding: 1rem;
+            height: 30%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+    }
+        
+        .rosetrappy-caption h4 {
+            color: var(--rosetrappy-accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-container {
+            background-color: var(--rosetrappy-primary);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .form-container h3 {
+            color: var(--rosetrappy-accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .form-embed {
+            background-color: white;
+            border-radius: 5px;
+            padding: 2rem;
+            height: 500px;
+            overflow-y: auto;
+        }
+        
+        .form-placeholder {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            color: #666;
+        }
+        
+        .form-placeholder i {
+            font-size: 3rem;
+            color: var(--rosetrappy-accent);
+            margin-bottom: 1rem;
+        }
+        
+        .platform-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        /* About Section */
+        .about-section {
+            background-color: var(--neutral-light);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .profile-img {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .profile-img-placeholder {
+            height: 400px;
+            background: linear-gradient(145deg, var(--hansec-primary), var(--rosetrappy-primary));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 5rem;
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--hansec-accent), var(--rosetrappy-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .skill-category h4 {
+            color: var(--hansec-accent);
+            margin-bottom: 1rem;
+        }
+        
+        .skill-category:nth-child(2) h4 {
+            color: var(--rosetrappy-accent);
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .skill-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--hansec-accent);
+        }
+        
+        .skill-list:nth-child(2) li::before {
+            color: var(--rosetrappy-accent);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--neutral-bg);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--hansec-accent), var(--rosetrappy-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .contact-type {
+            margin-bottom: 2rem;
+        }
+        
+        .contact-type h4 {
+            color: var(--hansec-accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-type:nth-child(2) h4 {
+            color: var(--rosetrappy-accent);
+        }
+        
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .contact-details a {
+            color: var(--neutral-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-details a:hover {
+            color: var(--neutral-white);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--neutral-light);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--neutral-lighter);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .social-links a {
+            color: var(--neutral-text);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--neutral-white);
+        }
+        
+        .copyright {
+            color: var(--neutral-text);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            max-width: 800px;
+            width: 90%;
+            background-color: var(--neutral-light);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            background-color: var(--neutral-lighter);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--neutral-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .modal-close:hover {
+            color: var(--neutral-white);
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s;
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .project-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .hansec-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 4rem 1rem;
+            }
+            
+            .platform-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Portfolio<span>.</span></div>
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#hansec">HanSec</a></li>
+                    <li><a href="#rosetrappy">RoseTrappy</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1> Bridging-Technical-Excellence_With_Creative_Vision </h1>
+        <p>Delivering strategic solutions across security technology, system integration, and creative digital design for forward-thinking clients in Kenya and beyond.</p>
+        
+        <div class="project-showcase">
+            <div class="project-card hansec-card" onclick="scrollToSection('hansec')">
+                <div class="project-card-content">
+                    <div class="project-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>HanSec</h3>
+                    <p>Advanced digital security technology solutions and system integration  based in Kenya eying on Cyber resilient, securty awarenes, Risk asccesmet  </p>
+                    <a href="https://www.jotform.com/app/251264075032549" target="_blank" class="live-platform-btn">
+                        <i class="fas fa-external-link-alt"></i> Access HanSec Platform
+                    </a>
+                    <a href="#hansec" class="btn btn-hansec">View Security Solutions</a>
+                </div>
+            </div>
+            
+            <div class="project-card rosetrappy-card" onclick="scrollToSection('rosetrappy')">
+                <div class="project-card-content">
+                    <div class="project-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>RoseTrappy</h3>
+                    <p>Creative design solutions and visual storytelling</p>
+                    <a href="https://www.jotform.com/app/252792751583568" target="_blank" class="live-platform-btn">
+                        <i class="fas fa-external-link-alt"></i> Access RoseTrappy Platform
+                    </a>
+                    <a href="#rosetrappy" class="btn btn-rosetrappy">Explore Creative Work</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HanSec Section -->
+    <section id="hansec" class="hansec-section">
+        <div class="container">
+            <h2 class="section-title hansec-title">HanSec Security Solutions</h2>
+            <p style="text-align: center; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Advanced Digital Security • Cyber Resilience • System Integration<br>
+
+                At HanSec, we provide end-to-end technology solutions that strengthen digital security, build operational resilience, and empower organizations with modern risk-aware systems.
+            </p>
+            
+            <div class="hansec-grid" id="hansecGallery">
+                <!-- HanSec images will be loaded here -->
+                <div class="hansec-image" onclick="openModal('HanSec Interface Design', 'Advanced monitoring dashboard with real-time threat detection and response capabilities.')">
+                    <div class="image-placeholder">
+                        <i class="fas fa-desktop"></i> HanSec Interface 1
+                    </div>
+                    <div class="image-caption">
+                        <h4>Security Dashboard</h4>
+                        <p>Real-time monitoring interface with threat visualization</p>
+                    </div>
+                </div>
+                
+                <div class="hansec-image" onclick="openModal('Network Security Architecture', 'Comprehensive network security architecture with layered defense mechanisms.')">
+                    <div class="image-placeholder">
+                        <i class="fas fa-network-wired"></i> HanSec Interface 2
+                    </div>
+                    <div class="image-caption">
+                        <h4>Network Architecture</h4>
+                        <p>Secure network design with redundancy protocols</p>
+                    </div>
+                </div>
+                
+                <div class="hansec-image" onclick="openModal('Threat Analysis System', 'AI-powered threat analysis system with predictive capabilities.')">
+                    <div class="image-placeholder">
+                        <i class="fas fa-brain"></i> HanSec Interface 3
+                    </div>
+                    <div class="image-caption">
+                        <h4>Threat Analysis</h4>
+                        <p>AI-driven threat detection and response system</p>
+                    </div>
+                </div>
+                
+                <div class="hansec-image" onclick="openModal('Access Control Integration', 'Multi-factor authentication and access control system integration.')">
+                    <div class="image-placeholder">
+                        <i class="fas fa-lock"></i> HanSec Interface 4
+                    </div>
+                    <div class="image-caption">
+                        <h4>Access Control</h4>
+                        <p>Integrated biometric and multi-factor authentication</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tech-specs">
+                <h3>Technical Specifications</h3>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <h4>System Architecture</h4>
+                        <p>Microservices-based distributed architecture with redundancy at every layer</p>
+                    </div>
+                    <div class="spec-item">
+                        <h4>Security Protocols</h4>
+                        <p>TLS 1.3, AES-256 encryption, Zero Trust architecture implementation</p>
+                    </div>
+                    <div class="spec-item">
+                        <h4>Integration Capabilities</h4>
+                        <p>RESTful APIs, WebSocket for real-time communication, SAML 2.0 for SSO</p>
+                    </div>
+                    <div class="spec-item">
+                        <h4>Monitoring & Analytics</h4>
+                        <p>Real-time threat detection, behavioral analytics, predictive threat modeling</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HanSec Platform Access -->
+            <div class="platform-access">
+                <h3><i class="fas fa-external-link-alt"></i> Access HanSec Platform</h3>
+                <p>Experience a live demonstration of the HanSec Security Interface with sample data.</p>
+                <a href="https://www.jotform.com/app/251264075032549" target="_blank" class="btn btn-hansec" style="font-size: 1.1rem;">
+                    <i class="fas fa-shield-alt"></i> Launch HanSec Platform
+                </a>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--hansec-accent);">
+                    <i class="fas fa-info-circle"></i> Opens in new window - Requires modern browser
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- RoseTrappy Section -->
+    <section id="rosetrappy" class="rosetrappy-section">
+        <div class="container">
+            <h2 class="section-title rosetrappy-title">RoseTrappy Creative Design</h2>
+            <p style="text-align: center; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Where Visual Design Meets Strategic Thinking
+                <br>
+                We craft meaningful brand experiences through visual identity, digital design, and creative storytelling.
+            </p>
+            
+            <div class="rosetrappy-showcase">
+                <div class="rosetrappy-image" onclick="openModal('Brand Identity Design', 'Complete brand identity system including logo, typography, and color palette.')">
+                    <div class="rosetrappy-placeholder">
+                        <i class="fas fa-brush"></i> RoseTrappy Design 1
+                    </div>
+                    <div class="rosetrappy-caption">
+                        <h4>Brand Identity</h4>
+                        <p>Complete visual identity system for lifestyle brands</p>
+                    </div>
+                </div>
+                
+                <div class="rosetrappy-image" onclick="openModal('UX/UI Design System', 'Comprehensive design system with components, patterns, and guidelines.')">
+                    <div class="rosetrappy-placeholder">
+                        <i class="fas fa-mobile-alt"></i> RoseTrappy Design 2
+                    </div>
+                    <div class="rosetrappy-caption">
+                        <h4>UX/UI Design</h4>
+                        <p>User-centered interface design for digital products</p>
+                    </div>
+                </div>
+                
+                <div class="rosetrappy-image" onclick="openModal('Packaging Design', 'Sustainable packaging solutions with premium finishes and materials.')">
+                    <div class="rosetrappy-placeholder">
+                        <i class="fas fa-box-open"></i> RoseTrappy Design 3
+                    </div>
+                    <div class="rosetrappy-caption">
+                        <h4>Packaging Design</h4>
+                        <p>Sustainable packaging with premium tactile experiences</p>
+                    </div>
+                </div>
+                
+                <div class="rosetrappy-image" onclick="openModal('Visual Campaign', 'Integrated visual campaign across digital and physical touchpoints.')">
+                    <div class="rosetrappy-placeholder">
+                        <i class="fas fa-images"></i> RoseTrappy Design 4
+                    </div>
+                    <div class="rosetrappy-caption">
+                        <h4>Visual Campaigns</h4>
+                        <p>Integrated marketing campaigns with consistent visual language</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Platform Access Links -->
+            <div class="platform-links">
+                <a href="https://www.jotform.com/app/252792751583568" target="_blank" class="btn btn-rosetrappy" style="font-size: 1.1rem;">
+                    <i class="fas fa-palette"></i> Access RoseTrappy Platform
+                </a>
+                <a href="#contact" class="btn" style="background-color: var(--neutral-lighter); color: var(--neutral-text);">
+                    <i class="fas fa-envelope"></i> Contact for Custom Project
+                </a>
+            </div>
+            
+            <div class="form-container">
+                <h3>Start Your Creative Project</h3>
+                <p style="margin-bottom: 1.5rem;">Use the RoseTrappy platform to submit project inquiries or commission custom design work.</p>
+                
+                <div class="form-embed">
+                    <div class="form-placeholder">
+                        <i class="fas fa-external-link-alt"></i>
+                        <h4>RoseTrappy Project Platform</h4>
+                        <p>Click the button above to access the RoseTrappy platform</p>
+                        <p style="margin-top: 1rem; font-size: 0.9rem; max-width: 500px;">
+                            The RoseTrappy platform includes project submission forms, design brief templates, and collaboration tools to streamline your creative projects.
+                        </p>
+                        <div style="margin-top: 2rem; padding: 1rem; background-color: #f5f5f5; border-radius: 5px; width: 100%;">
+                            <p style="color: #333; margin-bottom: 0.5rem;"><strong>Platform Features:</strong></p>
+                            <ul style="color: #666; text-align: left; padding-left: 1.5rem;">
+                                <li>Project Submission Forms</li>
+                                <li>Design Brief Templates</li>
+                                <li>Timeline & Budget Estimators</li>
+                                <li>Collaboration Tools</li>
+                                <li>Portfolio Showcase</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About</h2>
+            
+            <div class="about-content">
+                <div class="profile-img">
+                    <div class="profile-img-placeholder">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                </div>
+                
+                <div class="about-text">
+                    <h3>Where Precision Meets Creativity</h3>
+                    <p>Ouma Haningtone – ICT Specialist & Creative Designer, Data Analy
+
+                        With a strong foundation in technical security, data systems, and creative design, I deliver solutions that balance functionality with visual excellence. My work blends analytical accuracy with creative problem-solving, allowing me to design systems and visuals that are intuitive, secure, and impactful.</p>
+                    
+                    <p>My unique approach combines analytical rigor with creative intuition, allowing me to deliver projects that are both technically sound and visually compelling. This dual expertise enables me to understand client needs from multiple perspectives and create solutions that excel in both form and function.</p>
+                    
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <h4>Security Technology</h4>
+                            <ul class="skill-list">
+                                <li>System Architecture & Integration</li>
+                                <li>Threat Analysis & Risk Assessment</li>
+                                <li>Security Protocol Implementation</li>
+                                <li>Compliance & Certification</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <h4>Creative Design</h4>
+                            <ul class="skill-list">
+                                <li>Brand Identity & Visual Systems</li>
+                                <li>UX/UI Design & Prototyping</li>
+                                <li>Art Direction & Campaign Design</li>
+                                <li>Packaging & Environmental Design</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Platform Access Links in About Section -->
+                    <div style="margin-top: 2rem; padding: 1.5rem; background-color: var(--neutral-lighter); border-radius: 10px;">
+                        <h4 style="color: var(--hansec-accent); margin-bottom: 1rem;">Access Live Platforms</h4>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <a href="https://www.jotform.com/app/251264075032549" target="_blank" class="live-platform-btn" style="background-color: var(--hansec-accent); color: var(--hansec-primary);">
+                                <i class="fas fa-shield-alt"></i> HanSec Platform
+                            </a>
+                            <a href="https://www.jotform.com/app/252792751583568" target="_blank" class="live-platform-btn" style="background-color: var(--rosetrappy-accent); color: var(--rosetrappy-primary);">
+                                <i class="fas fa-palette"></i> RoseTrappy Platform
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>Reach out for security consultations or creative project inquiries. Response within 24 hours for priority inquiries.</p>
+                    
+                    <div class="contact-type">
+                        <h4>Security Consultations</h4>
+                        <div class="contact-details">
+                            
+                            <p>Available for enterprise security assessments and system integration projects.</p>
+                            <a href="https://www.jotform.com/app/251264075032549" target="_blank" class="live-platform-btn" style="margin-top: 1rem;">
+                                <i class="fas fa-external-link-alt"></i> Access HanSec Platform
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-type">
+                        <h4>Creative Projects</h4>
+                        <div class="contact-details">
+                            
+                            <p>Available for brand identity, UX/UI design, and visual campaign projects.</p>
+                            <a href="https://www.jotform.com/app/252792751583568" target="_blank" class="live-platform-btn" style="margin-top: 1rem;">
+                                <i class="fas fa-external-link-alt"></i> Access RoseTrappy Platform
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-dribbble"></i></a>
+                        <a href="#"><i class="fab fa-behance"></i></a>
+                    </div>
+                </div>
+                
+                <div class="form-container">
+                    <h3>Quick Inquiry</h3>
+                    <p>For direct inquiries or to request more information about our services.</p>
+                    
+                    <!-- Platform Access Buttons in Contact Section -->
+                    <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+                        <a href="https://www.jotform.com/app/251264075032549" target="_blank" class="btn btn-hansec" style="text-align: center;">
+                            <i class="fas fa-shield-alt"></i> HanSec Security Platform
+                        </a>
+                        <a href="https://www.jotform.com/app/252792751583568" target="_blank" class="btn btn-rosetrappy" style="text-align: center;">
+                            <i class="fas fa-palette"></i> RoseTrappy Design Platform
+                        </a>
+                    </div>
+                    
+                    <div class="form-embed">
+                        <div class="form-placeholder">
+                            <i class="fas fa-envelope"></i>
+                            <h4>Contact Form</h4>
+                            <p>For general inquiries not covered by the platforms above</p>
+                            <div style="margin-top: 2rem; width: 100%;">
+                                <div style="margin-bottom: 1rem; padding: 0.8rem; background-color: #f5f5f5; border-radius: 5px;">
+                                    <div style="color: #999; font-size: 0.9rem;">Your Name</div>
+                                </div>
+                                <div style="margin-bottom: 1rem; padding: 0.8rem; background-color: #f5f5f5; border-radius: 5px;">
+                                    <div style="color: #999; font-size: 0.9rem;">Your Email</div>
+                                </div>
+                                <div style="margin-bottom: 1rem; padding: 0.8rem; background-color: #f5f5f5; border-radius: 5px; height: 100px;">
+                                    <div style="color: #999; font-size: 0.9rem;">Your Message</div>
+                                </div>
+                                <div style="padding: 0.8rem 2rem; background-color: var(--rosetrappy-accent); color: white; border-radius: 5px; text-align: center; font-weight: 600;">
+                                    Send Message
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo">Portfolio<span>.</span></div>
+            <p style="margin-top: 1rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Bridging technical excellence with creative vision to deliver strategic solutions across security and design.
+            </p>
+            
+            <!-- Platform Links in Footer -->
+            <div style="margin: 2rem 0; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="https://www.jotform.com/app/251264075032549" target="_blank" class="live-platform-btn">
+                    <i class="fas fa-shield-alt"></i> HanSec Platform
+                </a>
+                <a href="https://www.jotform.com/app/252792751583568" target="_blank" class="live-platform-btn">
+                    <i class="fas fa-palette"></i> RoseTrappy Platform
+                </a>
+            </div>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-dribbble"></i></a>
+                <a href="#"><i class="fab fa-behance"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 Portfolio. All rights reserved. | Designed with precision and creativity.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Image Details -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">Image Details</div>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalDescription">Image description will appear here.</p>
+                <div style="margin-top: 2rem; padding: 1.5rem; background-color: var(--neutral-lighter); border-radius: 5px;">
+                    <h4 style="margin-bottom: 1rem; color: var(--hansec-accent);">Image Details</h4>
+                    <p id="modalDetails">Additional details about the image or project.</p>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+                    <button id="prevBtn" style="padding: 0.5rem 1rem; background-color: var(--hansec-accent); color: var(--hansec-primary); border: none; border-radius: 5px; cursor: pointer;">Previous</button>
+                    <button id="nextBtn" style="padding: 0.5rem 1rem; background-color: var(--rosetrappy-accent); color: var(--rosetrappy-primary); border: none; border-radius: 5px; cursor: pointer;">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Active navigation link based on scroll position
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Scroll to section function
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+        // Modal functionality
+        const modal = document.getElementById('imageModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalDetails = document.getElementById('modalDetails');
+        const modalClose = document.getElementById('modalClose');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        // Sample data for modal content
+        const imageData = [
+            {
+                title: "HanSec Interface Design",
+                description: "Advanced monitoring dashboard with real-time threat detection and response capabilities.",
+                details: "This interface provides security teams with a comprehensive view of system status, threat alerts, and response options. Features include real-time data visualization, automated alert prioritization, and integrated response protocols."
+            },
+            {
+                title: "Network Security Architecture",
+                description: "Comprehensive network security architecture with layered defense mechanisms.",
+                details: "Enterprise-grade security architecture featuring multiple defense layers, including perimeter security, internal segmentation, and endpoint protection. Designed for scalability and resilience against advanced persistent threats."
+            },
+            {
+                title: "Threat Analysis System",
+                description: "AI-powered threat analysis system with predictive capabilities.",
+                details: "Machine learning-driven threat detection system that analyzes behavioral patterns to identify potential threats before they manifest. The system continuously learns from network activity to improve detection accuracy."
+            },
+            {
+                title: "Access Control Integration",
+                description: "Multi-factor authentication and access control system integration.",
+                details: "Integrated access management solution combining biometric verification, hardware tokens, and behavioral authentication. Provides granular control over resource access with detailed audit trails."
+            },
+            {
+                title: "Brand Identity Design",
+                description: "Complete brand identity system including logo, typography, and color palette.",
+                details: "Comprehensive visual identity for a luxury lifestyle brand, including logo mark, typography hierarchy, color system, and application guidelines across digital and physical touchpoints."
+            },
+            {
+                title: "UX/UI Design System",
+                description: "Comprehensive design system with components, patterns, and guidelines.",
+                details: "Modular design system for a fintech application, including reusable UI components, interaction patterns, and accessibility guidelines. Ensures consistency across platforms while enabling rapid iteration."
+            },
+            {
+                title: "Packaging Design",
+                description: "Sustainable packaging solutions with premium finishes and materials.",
+                details: "Eco-conscious packaging system for a skincare brand using recycled materials and plant-based inks. The design balances luxury aesthetics with environmental responsibility through innovative structural design."
+            },
+            {
+                title: "Visual Campaign",
+                description: "Integrated visual campaign across digital and physical touchpoints.",
+                details: "Omnichannel campaign for a fashion retailer featuring cohesive visual storytelling across social media, print advertising, in-store displays, and digital platforms. The campaign increased brand engagement by 42%."
+            }
+        ];
+        
+        let currentImageIndex = 0;
+        
+        function openModal(title, description) {
+            // Find the index of the clicked image
+            currentImageIndex = imageData.findIndex(item => item.title === title);
+            
+            if (currentImageIndex === -1) {
+                currentImageIndex = 0;
+            }
+            
+            updateModalContent();
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function updateModalContent() {
+            const data = imageData[currentImageIndex];
+            modalTitle.textContent = data.title;
+            modalDescription.textContent = data.description;
+            modalDetails.textContent = data.details;
+            
+            // Show/hide navigation buttons
+            prevBtn.style.display = currentImageIndex > 0 ? 'block' : 'none';
+            nextBtn.style.display = currentImageIndex < imageData.length - 1 ? 'block' : 'none';
+        }
+        
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        modalClose.addEventListener('click', closeModal);
+        
+        // Close modal when clicking outside the content
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // Navigation buttons
+        prevBtn.addEventListener('click', () => {
+            if (currentImageIndex > 0) {
+                currentImageIndex--;
+                updateModalContent();
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentImageIndex < imageData.length - 1) {
+                currentImageIndex++;
+                updateModalContent();
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+        
+        // Initialize active nav link on page load
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>
